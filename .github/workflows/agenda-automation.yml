@@ -1,0 +1,27 @@
+name: Agenda Automation CI
+
+on:
+  push:
+    branches: ["master"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      USER_NAME: "Elias Martinez"
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Registrar inicio de pruebas
+      run: echo "Iniciando pruebas de la agenda de $USER_NAME"
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+        
+    - name: Build and Test with Maven
+      run: mvn -B test --file pom.xml
